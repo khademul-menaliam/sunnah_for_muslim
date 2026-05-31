@@ -1,9 +1,9 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-2xl font-bold text-slate-805 dark:text-slate-100 flex items-center gap-2">
+        <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
             🧭 Qibla Compass Finder
         </h2>
-        <p class="text-sm text-slate-500 dark:text-slate-450 mt-1">
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Find the exact direction of the Kaaba (Makkah) from your current location using astronomical calculations.
         </p>
     </x-slot>
@@ -47,7 +47,7 @@
             <!-- Compass Stats -->
             <div class="mt-8 text-center">
                 <span class="text-xs text-slate-400 uppercase tracking-widest block font-bold mb-1">Kaaba Direction Angle</span>
-                <span class="text-3xl font-black text-emerald-650 dark:text-emerald-400 font-mono">
+                <span class="text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                     {{ round($qiblaDegree, 2) }}°
                 </span>
                 <span class="text-xs text-slate-500 font-medium block mt-1">Bearing from North (Clockwise)</span>
@@ -57,17 +57,17 @@
         <!-- Information and custom check -->
         <div class="space-y-6">
             <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-                <h4 class="text-base font-bold text-slate-800 dark:text-slate-105 mb-4 border-b border-slate-50 dark:border-slate-850 pb-2">
+                <h4 class="text-base font-bold text-slate-800 dark:text-slate-105 mb-4 border-b border-slate-50 dark:border-slate-800 pb-2">
                     📍 Location Details
                 </h4>
                 <div class="grid grid-cols-2 gap-4 text-xs font-semibold">
                     <div class="bg-slate-50 dark:bg-slate-950/20 p-3 rounded-xl">
                         <span class="text-slate-400 block mb-0.5">Latitude</span>
-                        <span class="text-slate-700 dark:text-slate-350 text-sm font-mono">{{ $latitude }}</span>
+                        <span class="text-slate-700 dark:text-slate-300 text-sm font-mono">{{ $latitude }}</span>
                     </div>
                     <div class="bg-slate-50 dark:bg-slate-950/20 p-3 rounded-xl">
                         <span class="text-slate-400 block mb-0.5">Longitude</span>
-                        <span class="text-slate-700 dark:text-slate-350 text-sm font-mono">{{ $longitude }}</span>
+                        <span class="text-slate-700 dark:text-slate-300 text-sm font-mono">{{ $longitude }}</span>
                     </div>
                 </div>
                 <p class="text-xs text-slate-500 mt-4 leading-relaxed font-medium">

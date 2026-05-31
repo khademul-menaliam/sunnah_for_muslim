@@ -25,7 +25,7 @@
 
     <!-- Hadith Arabic Text (RTL) -->
     <div class="mb-5 text-right" dir="rtl">
-        <p class="font-arabic text-2xl md:text-3xl leading-loose text-slate-850 dark:text-slate-100 font-medium select-none">
+        <p class="font-arabic text-2xl md:text-3xl leading-loose text-slate-800 dark:text-slate-100 font-medium select-none">
             {{ $hadith->arabic_text }}
         </p>
     </div>
@@ -33,7 +33,7 @@
     <!-- Transliteration -->
     @if($hadith->transliteration)
         <div class="mb-4 pl-4 border-l-2 border-emerald-500/30">
-            <p class="text-sm italic text-slate-650 dark:text-slate-450 leading-relaxed">
+            <p class="text-sm italic text-slate-600 dark:text-slate-400 leading-relaxed">
                 {{ $hadith->transliteration }}
             </p>
         </div>
@@ -41,7 +41,7 @@
 
     <!-- English Translation -->
     <div class="mb-5">
-        <p class="text-slate-750 dark:text-slate-300 leading-relaxed font-sans text-base">
+        <p class="text-slate-700 dark:text-slate-300 leading-relaxed font-sans text-base">
             "{{ $hadith->translation }}"
         </p>
     </div>

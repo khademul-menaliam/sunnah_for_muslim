@@ -3,7 +3,7 @@
         <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100">
             🕒 Prayer Times Calculator
         </h2>
-        <p class="text-sm text-slate-500 dark:text-slate-450 mt-1">
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Track precise prayer times based on your geographical location, calculation method, and school of thought.
         </p>
     </x-slot>
@@ -12,7 +12,7 @@
         <!-- Settings Form -->
         <div class="lg:col-span-1">
             <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm sticky top-24">
-                <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 border-b border-slate-50 dark:border-slate-850 pb-3 mb-5">
+                <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 border-b border-slate-50 dark:border-slate-800 pb-3 mb-5">
                     Configure Location & School
                 </h3>
                 <form action="{{ route('prayer-times.index') }}" method="GET" class="space-y-4">
@@ -25,7 +25,7 @@
                             </svg>
                             <span>Detect My Location</span>
                         </button>
-                        <div id="location-status" class="hidden text-[11px] font-semibold text-center mt-2 px-2 py-1 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-100 dark:border-slate-850"></div>
+                        <div id="location-status" class="hidden text-[11px] font-semibold text-center mt-2 px-2 py-1 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-100 dark:border-slate-800"></div>
                     </div>
 
                     <div class="relative flex py-1.5 items-center">
@@ -36,14 +36,14 @@
 
                     <!-- City -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wider mb-1.5">City</label>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">City</label>
                         <input type="text" name="city" value="{{ $locationInfo['city'] }}" required class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
                     </div>
 
                     <!-- Country -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wider mb-1.5">Country</label>
-                        <input type="text" name="country" value="{{ $locationInfo['country'] }}" required class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-955 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Country</label>
+                        <input type="text" name="country" value="{{ $locationInfo['country'] }}" required class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
                     </div>
 
                     <!-- Hidden Lat/Lng to support fallback coordinates -->
@@ -52,8 +52,8 @@
 
                     <!-- Jurisprudential School -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wider mb-1.5">School (Madhab)</label>
-                        <select name="madhab" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-955 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">School (Madhab)</label>
+                        <select name="madhab" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
                             <option value="Hanafi" {{ $locationInfo['madhab'] === 'Hanafi' ? 'selected' : '' }}>Hanafi (Later Asr)</option>
                             <option value="Standard" {{ $locationInfo['madhab'] !== 'Hanafi' ? 'selected' : '' }}>Standard/Shafi/Maliki/Hanbali (Earlier Asr)</option>
                         </select>
@@ -61,8 +61,8 @@
 
                     <!-- Calculation Method -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-550 dark:text-slate-400 uppercase tracking-wider mb-1.5">Calculation Method</label>
-                        <select name="method" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-955 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">Calculation Method</label>
+                        <select name="method" class="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-950 text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-slate-800 dark:text-slate-100">
                             <option value="Karachi" {{ $locationInfo['method'] === 'Karachi' ? 'selected' : '' }}>University of Islamic Sciences, Karachi</option>
                             <option value="ISNA" {{ $locationInfo['method'] === 'ISNA' ? 'selected' : '' }}>Islamic Society of North America (ISNA)</option>
                             <option value="MWL" {{ $locationInfo['method'] === 'MWL' ? 'selected' : '' }}>Muslim World League (MWL)</option>
@@ -83,16 +83,16 @@
         <div class="lg:col-span-2 space-y-6">
             <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
                 <!-- Header details -->
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-50 dark:border-slate-850 pb-4 mb-6 gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-50 dark:border-slate-800 pb-4 mb-6 gap-3">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-650 dark:text-emerald-400">Current Location</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Current Location</span>
                         <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">
                             📍 {{ $locationInfo['city'] }}, {{ $locationInfo['country'] }}
                         </h3>
                     </div>
                     <div class="text-right">
                         <span class="text-xs text-slate-400 font-medium">Source Basis</span>
-                        <p class="text-xs font-bold text-slate-700 dark:text-slate-350 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg mt-0.5 inline-block">
+                        <p class="text-xs font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg mt-0.5 inline-block">
                             {{ $timings['source'] }}
                         </p>
                     </div>
@@ -101,24 +101,24 @@
                 <!-- Timings List Timeline -->
                 <div class="space-y-4">
                     <!-- Fajr -->
-                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-850/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
+                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
                         <div @click="open = !open" class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100/30 dark:hover:bg-slate-900/30 transition duration-150">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌅</span>
                                 <div>
-                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                                         Fajr (Dawn)
-                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
+                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
                                     </h4>
                                     <span class="text-[10px] text-slate-400">Starts before sunrise</span>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-650 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">2 Fard</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-850 text-slate-500 dark:text-slate-400">2 Sunnah</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">2 Fard</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2 Sunnah</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                                <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                                     {{ \Carbon\Carbon::parse($timings['fajr'])->format('h:i A') }}
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -127,22 +127,22 @@
                             </div>
                         </div>
                         
-                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-850 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
+                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
                             <!-- Rakah Timeline -->
                             <div>
                                 <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Rakah Flow & Sequence</h5>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">Before Fard</span>
                                         <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">2 Rakah Sunnah</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-450 font-medium mt-0.5 block leading-tight">Mu'akkadah (Emphasized)</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Mu'akkadah (Emphasized)</span>
                                     </div>
                                     <div class="bg-emerald-50/30 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 text-center">
-                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-450 block tracking-wider">Fard (Obligatory)</span>
+                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-400 block tracking-wider">Fard (Obligatory)</span>
                                         <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 mt-1 block">2 Rakah Fard</span>
                                         <span class="text-[8px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block leading-tight">Must pray in congregation</span>
                                     </div>
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center opacity-60">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center opacity-60">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">After Fard</span>
                                         <span class="text-xs font-black text-slate-400 dark:text-slate-500 mt-1 block">None</span>
                                         <span class="text-[8px] text-slate-400 dark:text-slate-500 font-medium mt-0.5 block leading-tight">No prayers until sunrise</span>
@@ -151,51 +151,51 @@
                             </div>
                             <!-- Hadith Virtue -->
                             <div class="bg-gradient-to-br from-emerald-500/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-550/10 border border-emerald-100/40 dark:border-emerald-900/40 p-3.5 rounded-xl">
-                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                     📚 Virtue & Authentic Reference
                                 </span>
                                 <blockquote class="text-[11px] font-medium text-slate-700 dark:text-slate-300 italic mt-1.5 leading-relaxed">
                                     "The two Rakahs before Fajr are better than this world and everything in it."
                                 </blockquote>
-                                <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 mt-1 block text-right">— Sahih Muslim, Hadith 725</span>
+                                <span class="text-[9px] font-extrabold text-slate-400 dark:text-slate-500 mt-1 block text-right">— Sahih Muslim, Hadith 725</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Sunrise -->
-                    <div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-950/20 opacity-70">
+                    <div class="flex items-center justify-between p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 opacity-70">
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">☀️</span>
                             <div>
-                                <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150">Sunrise</h4>
+                                <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200">Sunrise</h4>
                                 <span class="text-[10px] text-slate-400">End of Fajr time</span>
                             </div>
                         </div>
-                        <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                        <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                             {{ isset($timings['sunrise']) ? \Carbon\Carbon::parse($timings['sunrise'])->format('h:i A') : '05:40 AM' }}
                         </span>
                     </div>
 
                     <!-- Dhuhr -->
-                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-850/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
+                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
                         <div @click="open = !open" class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100/30 dark:hover:bg-slate-900/30 transition duration-150">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">☀️</span>
                                 <div>
-                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                                         Dhuhr (Midday)
-                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
+                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
                                     </h4>
                                     <span class="text-[10px] text-slate-400">Just after noon zenith</span>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-650 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-850 text-slate-500 dark:text-slate-400">6 Sunnah</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-850 text-slate-500 dark:text-slate-400">2 Nafl</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">6 Sunnah</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2 Nafl</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                                <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                                     {{ \Carbon\Carbon::parse($timings['dhuhr'])->format('h:i A') }}
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -204,60 +204,60 @@
                             </div>
                         </div>
                         
-                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-850 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
+                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
                             <!-- Rakah Timeline -->
                             <div>
                                 <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Rakah Flow & Sequence</h5>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">Before Fard</span>
                                         <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">4 Rakah Sunnah</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Mu'akkadah (units of 2)</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Mu'akkadah (units of 2)</span>
                                     </div>
                                     <div class="bg-emerald-50/30 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 text-center">
-                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-450 block tracking-wider">Fard (Obligatory)</span>
+                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-400 block tracking-wider">Fard (Obligatory)</span>
                                         <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 mt-1 block">4 Rakah Fard</span>
                                         <span class="text-[8px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block leading-tight">Obligatory afternoon prayer</span>
                                     </div>
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">After Fard</span>
-                                        <span class="text-xs font-black text-slate-850 dark:text-slate-150 mt-1 block">2 Sunnah + 2 Nafl</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Sunnah Mu'akkadah + optional</span>
+                                        <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">2 Sunnah + 2 Nafl</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Sunnah Mu'akkadah + optional</span>
                                     </div>
                                 </div>
                             </div>
                             <!-- Hadith Virtue -->
                             <div class="bg-gradient-to-br from-emerald-500/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-550/10 border border-emerald-100/40 dark:border-emerald-900/40 p-3.5 rounded-xl">
-                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                     📚 Virtue & Authentic Reference
                                 </span>
                                 <blockquote class="text-[11px] font-medium text-slate-700 dark:text-slate-300 italic mt-1.5 leading-relaxed">
                                     "Whoever prays four Rakahs before Dhuhr and four after it, Allah will forbid him to the Fire."
                                 </blockquote>
-                                <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 mt-1 block text-right">— Sunan an-Nasa'i, Hadith 1817</span>
+                                <span class="text-[9px] font-extrabold text-slate-400 dark:text-slate-500 mt-1 block text-right">— Sunan an-Nasa'i, Hadith 1817</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Asr -->
-                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-850/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
+                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
                         <div @click="open = !open" class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100/30 dark:hover:bg-slate-900/30 transition duration-150">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌤️</span>
                                 <div>
-                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                                         Asr (Afternoon)
-                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
+                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
                                     </h4>
                                     <span class="text-[10px] text-slate-400">Based on shadows ({{ $locationInfo['madhab'] }})</span>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-650 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-850 text-slate-500 dark:text-slate-400">4 Sunnah</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">4 Sunnah</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                                <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                                     {{ \Carbon\Carbon::parse($timings['asr'])->format('h:i A') }}
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -266,22 +266,22 @@
                             </div>
                         </div>
                         
-                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-850 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
+                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
                             <!-- Rakah Timeline -->
                             <div>
                                 <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Rakah Flow & Sequence</h5>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">Before Fard</span>
                                         <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">4 Rakah Sunnah</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Ghair-Mu'akkadah (Highly recommended)</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Ghair-Mu'akkadah (Highly recommended)</span>
                                     </div>
                                     <div class="bg-emerald-50/30 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 text-center">
-                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-450 block tracking-wider">Fard (Obligatory)</span>
+                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-400 block tracking-wider">Fard (Obligatory)</span>
                                         <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 mt-1 block">4 Rakah Fard</span>
                                         <span class="text-[8px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block leading-tight">Middle Prayer (Al-Wusta)</span>
                                     </div>
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center opacity-60">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center opacity-60">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">After Fard</span>
                                         <span class="text-xs font-black text-slate-400 dark:text-slate-500 mt-1 block">None</span>
                                         <span class="text-[8px] text-slate-400 dark:text-slate-500 font-medium mt-0.5 block leading-tight">No prayers until sunset</span>
@@ -290,37 +290,37 @@
                             </div>
                             <!-- Hadith Virtue -->
                             <div class="bg-gradient-to-br from-emerald-500/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-550/10 border border-emerald-100/40 dark:border-emerald-900/40 p-3.5 rounded-xl">
-                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                     📚 Virtue & Authentic Reference
                                 </span>
                                 <blockquote class="text-[11px] font-medium text-slate-700 dark:text-slate-300 italic mt-1.5 leading-relaxed">
                                     "May Allah have mercy on a person who prays four Rakahs before Asr."
                                 </blockquote>
-                                <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 mt-1 block text-right">— Jami` at-Tirmidhi, Hadith 430</span>
+                                <span class="text-[9px] font-extrabold text-slate-400 dark:text-slate-500 mt-1 block text-right">— Jami` at-Tirmidhi, Hadith 430</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Maghrib -->
-                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-850/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
+                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
                         <div @click="open = !open" class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100/30 dark:hover:bg-slate-900/30 transition duration-150">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌅</span>
                                 <div>
-                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                                         Maghrib (Sunset)
-                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
+                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
                                     </h4>
                                     <span class="text-[10px] text-slate-400">Immediately after sunset</span>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-650 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">3 Fard</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-855 text-slate-500 dark:text-slate-400">2 Sunnah</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-855 text-slate-500 dark:text-slate-400">2 Nafl</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">3 Fard</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2 Sunnah</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">2 Nafl</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                                <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                                     {{ \Carbon\Carbon::parse($timings['maghrib'])->format('h:i A') }}
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -329,62 +329,62 @@
                             </div>
                         </div>
                         
-                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-850 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
+                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
                             <!-- Rakah Timeline -->
                             <div>
                                 <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Rakah Flow & Sequence</h5>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">Before Fard</span>
-                                        <span class="text-xs font-black text-slate-805 dark:text-slate-205 mt-1 block">2 Rakah Nafl</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Optional (between Adhan & Iqamah)</span>
+                                        <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">2 Rakah Nafl</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Optional (between Adhan & Iqamah)</span>
                                     </div>
                                     <div class="bg-emerald-50/30 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 text-center">
-                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-450 block tracking-wider">Fard (Obligatory)</span>
+                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-400 block tracking-wider">Fard (Obligatory)</span>
                                         <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 mt-1 block">3 Rakah Fard</span>
                                         <span class="text-[8px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block leading-tight">Three Rakahs with audible recitation</span>
                                     </div>
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">After Fard</span>
-                                        <span class="text-xs font-black text-slate-850 dark:text-slate-150 mt-1 block">2 Sunnah + 2 Nafl</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Sunnah Mu'akkadah + optional</span>
+                                        <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">2 Sunnah + 2 Nafl</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Sunnah Mu'akkadah + optional</span>
                                     </div>
                                 </div>
                             </div>
                             <!-- Hadith Virtue -->
                             <div class="bg-gradient-to-br from-emerald-500/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-550/10 border border-emerald-100/40 dark:border-emerald-900/40 p-3.5 rounded-xl">
-                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                     📚 Virtue & Authentic Reference
                                 </span>
                                 <blockquote class="text-[11px] font-medium text-slate-700 dark:text-slate-300 italic mt-1.5 leading-relaxed">
                                     "Perform two Rakahs before the Maghrib prayer." (He said it the third time: "For whoever wishes to do so.")
                                 </blockquote>
-                                <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 mt-1 block text-right">— Sahih al-Bukhari, Hadith 1183</span>
+                                <span class="text-[9px] font-extrabold text-slate-400 dark:text-slate-500 mt-1 block text-right">— Sahih al-Bukhari, Hadith 1183</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Isha -->
-                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-850/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
+                    <div x-data="{ open: false }" class="border border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/20 rounded-2xl overflow-hidden transition-all duration-200 shadow-sm hover:border-emerald-100/70 dark:hover:border-emerald-900/30">
                         <div @click="open = !open" class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-100/30 dark:hover:bg-slate-900/30 transition duration-150">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">🌌</span>
                                 <div>
-                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                                         Isha (Night)
-                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
+                                        <span class="text-[9px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded border border-emerald-100/50 dark:border-emerald-900/20">Click to learn virtues</span>
                                     </h4>
                                     <span class="text-[10px] text-slate-400">When red twilight disappears</span>
                                     <div class="flex items-center gap-1.5 mt-1">
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-650 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-855 text-slate-500 dark:text-slate-400">6 Sunnah</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">4 Fard</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">6 Sunnah</span>
                                         <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/30 text-amber-600 dark:text-amber-400 border border-amber-100/50 dark:border-amber-900/30">3 Witr</span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-855 text-slate-500 dark:text-slate-400">4 Nafl</span>
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">4 Nafl</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="text-lg font-extrabold text-slate-850 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
+                                <span class="text-lg font-extrabold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-100 dark:border-slate-800/60 shadow-sm">
                                     {{ \Carbon\Carbon::parse($timings['isha'])->format('h:i A') }}
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -393,37 +393,37 @@
                             </div>
                         </div>
                         
-                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-850 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
+                        <div x-show="open" x-collapse x-cloak class="border-t border-slate-100 dark:border-slate-800 bg-white/40 dark:bg-slate-900/20 p-4 space-y-4">
                             <!-- Rakah Timeline -->
                             <div>
                                 <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Rakah Flow & Sequence</h5>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">Before Fard</span>
                                         <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">4 Rakah Sunnah</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Optional (Ghair-Mu'akkadah)</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Optional (Ghair-Mu'akkadah)</span>
                                     </div>
                                     <div class="bg-emerald-50/30 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-100/50 dark:border-emerald-900/30 text-center">
-                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-450 block tracking-wider">Fard (Obligatory)</span>
+                                        <span class="text-[8px] font-black uppercase text-emerald-600 dark:text-emerald-400 block tracking-wider">Fard (Obligatory)</span>
                                         <span class="text-xs font-black text-emerald-700 dark:text-emerald-300 mt-1 block">4 Rakah Fard</span>
                                         <span class="text-[8px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block leading-tight">Audible recitation in first 2 Rakahs</span>
                                     </div>
-                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850 text-center">
+                                    <div class="bg-slate-50 dark:bg-slate-950/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 text-center">
                                         <span class="text-[8px] font-black uppercase text-slate-400 block tracking-wider">After Fard</span>
-                                        <span class="text-xs font-black text-slate-850 dark:text-slate-150 mt-1 block">2 Sunnah + 3 Witr + 6 Nafl</span>
-                                        <span class="text-[8px] text-slate-550 dark:text-slate-455 font-medium mt-0.5 block leading-tight">Mu'akkadah, Witr, and Nafl units</span>
+                                        <span class="text-xs font-black text-slate-800 dark:text-slate-200 mt-1 block">2 Sunnah + 3 Witr + 6 Nafl</span>
+                                        <span class="text-[8px] text-slate-500 dark:text-slate-400 font-medium mt-0.5 block leading-tight">Mu'akkadah, Witr, and Nafl units</span>
                                     </div>
                                 </div>
                             </div>
                             <!-- Hadith Virtue -->
                             <div class="bg-gradient-to-br from-emerald-500/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-550/10 border border-emerald-100/40 dark:border-emerald-900/40 p-3.5 rounded-xl">
-                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-400 flex items-center gap-1.5">
+                                <span class="text-[9px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                                     📚 Virtue & Authentic Reference
                                 </span>
                                 <blockquote class="text-[11px] font-medium text-slate-700 dark:text-slate-300 italic mt-1.5 leading-relaxed">
                                     "Whoever prays Isha in congregation, it is as if he spent half the night in prayer; and whoever prays Fajr in congregation, it is as if he prayed the entire night."
                                 </blockquote>
-                                <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 mt-1 block text-right">— Sahih Muslim, Hadith 656</span>
+                                <span class="text-[9px] font-extrabold text-slate-400 dark:text-slate-500 mt-1 block text-right">— Sahih Muslim, Hadith 656</span>
                             </div>
                         </div>
                     </div>
@@ -609,7 +609,7 @@
             });
 
             function showStatus(msg, className) {
-                statusDiv.className = `text-[11px] font-bold mt-2 text-center px-2 py-1 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-100 dark:border-slate-850 ${className}`;
+                statusDiv.className = `text-[11px] font-bold mt-2 text-center px-2 py-1 bg-slate-50 dark:bg-slate-950 rounded-lg border border-slate-100 dark:border-slate-800 ${className}`;
                 statusDiv.textContent = msg;
                 statusDiv.classList.remove('hidden');
             }

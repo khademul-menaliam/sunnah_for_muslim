@@ -10,7 +10,7 @@
                 <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100">
                     Hadith Details
                 </h2>
-                <p class="text-xs text-slate-500 dark:text-slate-450 mt-0.5">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Authentic narration guiding our spiritual journey.
                 </p>
             </div>
@@ -21,7 +21,7 @@
         <x-hadith-card :hadith="$hadith" class="!shadow-xl border-emerald-200" />
         
         <div class="mt-6 text-center">
-            <a href="{{ route('hadiths.index') }}" class="inline-flex items-center text-sm font-semibold text-emerald-650 hover:text-emerald-700 dark:text-emerald-400">
+            <a href="{{ route('hadiths.index') }}" class="inline-flex items-center text-sm font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>

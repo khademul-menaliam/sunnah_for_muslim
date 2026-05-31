@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-slate-805 dark:text-slate-100 flex items-center gap-2">
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                     💼 Halal Income & Career Center
                 </h2>
-                <p class="text-sm text-slate-500 dark:text-slate-450 mt-1">
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     "O you who have believed, spend from the good things which you have earned..." — Surah Al-Baqarah 2:267.
                 </p>
             </div>
@@ -14,7 +14,7 @@
                 <a href="{{ route('income.zakat') }}" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-sm transition flex items-center gap-1.5">
                     🧮 Zakat Calculator
                 </a>
-                <a href="{{ route('income.finance') }}" class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-350 rounded-xl font-bold text-sm hover:bg-slate-50 transition">
+                <a href="{{ route('income.finance') }}" class="px-4 py-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-xl font-bold text-sm hover:bg-slate-50 transition">
                     📖 Finance Glossary
                 </a>
             </div>
@@ -23,8 +23,8 @@
 
     <!-- Career Lookup Checker Section -->
     <div class="mb-12">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-55 dark:border-slate-850 pb-4 mb-6 gap-3">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-slate-55 dark:border-slate-800 pb-4 mb-6 gap-3">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
                 🔍 Shariah Career & Industry Checker
             </h3>
             
@@ -43,7 +43,7 @@
                     <div>
                         <div class="flex items-start justify-between mb-4">
                             <div>
-                                <h4 class="text-sm font-extrabold text-slate-850 dark:text-slate-100 leading-snug">{{ $job->title }}</h4>
+                                <h4 class="text-sm font-extrabold text-slate-800 dark:text-slate-100 leading-snug">{{ $job->title }}</h4>
                                 <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{{ $job->industry }}</span>
                             </div>
 
@@ -56,19 +56,19 @@
                             @endif
                         </div>
 
-                        <p class="text-xs text-slate-650 dark:text-slate-350 leading-relaxed mb-5">
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
                             {{ $job->explanation }}
                         </p>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-50 dark:border-slate-850 flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                    <div class="pt-4 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between text-[10px] text-slate-400 font-bold">
                         <span>
                             @if($job->quran_reference)
                                 📖 Quran Reference
                             @endif
                         </span>
                         @if($job->hadith)
-                            <a href="{{ route('hadiths.show', $job->hadith->id) }}" class="text-emerald-650 dark:text-emerald-400 hover:underline">
+                            <a href="{{ route('hadiths.show', $job->hadith->id) }}" class="text-emerald-600 dark:text-emerald-400 hover:underline">
                                 🔗 Hadith Evidence ({{ $job->hadith->source }}) →
                             </a>
                         @endif
@@ -80,7 +80,7 @@
 
     <!-- Islamic Business Ethics Principles Table -->
     <div>
-        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-150 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
             ⚖️ Prophetic Principles of Business & Ethics
         </h3>
 
@@ -93,7 +93,7 @@
                         <th class="p-4 w-56 text-right">Scriptural Reference</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-850">
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @foreach($ethics as $et)
                         <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-950/30 transition font-semibold">
                             <td class="p-4 text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -108,10 +108,10 @@
                             </td>
                             <td class="p-4 text-right">
                                 @if($et->quran_reference)
-                                    <span class="block text-slate-450 text-[10px]">📖 Quran: {{ $et->quran_reference }}</span>
+                                    <span class="block text-slate-400 text-[10px]">📖 Quran: {{ $et->quran_reference }}</span>
                                 @endif
                                 @if($et->hadith)
-                                    <a href="{{ route('hadiths.show', $et->hadith->id) }}" class="inline-block text-emerald-650 dark:text-emerald-400 hover:underline text-[10px] mt-0.5">
+                                    <a href="{{ route('hadiths.show', $et->hadith->id) }}" class="inline-block text-emerald-600 dark:text-emerald-400 hover:underline text-[10px] mt-0.5">
                                         🔗 Hadith: {{ $et->hadith->source }}
                                     </a>
                                 @endif

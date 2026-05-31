@@ -5,7 +5,7 @@
                 <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                     🕌 Daily & Special Prayers Guide
                 </h2>
-                <p class="text-sm text-slate-500 dark:text-slate-450 mt-1">
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
                     Understand the structural count, significance, and authentic scriptural basis of the Fard and Sunnah prayers.
                 </p>
             </div>
@@ -22,7 +22,7 @@
 
     <!-- Five Daily Prayers Grid -->
     <div class="mb-12">
-        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-150 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
             The Five Obligatory (Fard) Prayers
         </h3>
         
@@ -36,9 +36,9 @@
                                 <span class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center shadow-sm">
                                     {{ $prayer->order_number }}
                                 </span>
-                                <h4 class="text-lg font-bold text-slate-850 dark:text-slate-100">{{ $prayer->name }}</h4>
+                                <h4 class="text-lg font-bold text-slate-800 dark:text-slate-100">{{ $prayer->name }}</h4>
                             </div>
-                            <span class="font-arabic text-xl text-emerald-650 dark:text-emerald-450 font-bold" dir="rtl">
+                            <span class="font-arabic text-xl text-emerald-600 dark:text-emerald-400 font-bold" dir="rtl">
                                 {{ $prayer->arabic_name }}
                             </span>
                         </div>
@@ -59,7 +59,7 @@
                                 </span>
                             @endif
                             @if($prayer->rakat_nafl > 0)
-                                <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-350 border border-slate-100">
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-100">
                                     {{ $prayer->rakat_nafl }} Nafl
                                 </span>
                             @endif
@@ -73,14 +73,14 @@
                             </div>
                             <div>
                                 <h5 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Spiritual Merit</h5>
-                                <p class="text-xs text-slate-550 dark:text-slate-450 leading-relaxed italic">{{ Str::limit($prayer->significance, 180) }}</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed italic">{{ Str::limit($prayer->significance, 180) }}</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Footer Action -->
-                    <div class="pt-4 border-t border-slate-50 dark:border-slate-850 flex items-center justify-between">
-                        <a href="{{ route('prayers.show', $prayer->id) }}" class="text-xs font-bold text-emerald-650 hover:text-emerald-700 dark:text-emerald-450 flex items-center gap-1">
+                    <div class="pt-4 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+                        <a href="{{ route('prayers.show', $prayer->id) }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
                             View Hadiths & Complete Details
                             <span>→</span>
                         </a>
@@ -95,7 +95,7 @@
 
     <!-- Special / Voluntary Prayers Section -->
     <div>
-        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-150 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-6 flex items-center gap-2 border-l-4 border-emerald-600 pl-3">
             Special, Sunnah Mu'akkadah & Voluntary Prayers
         </h3>
 
@@ -103,7 +103,7 @@
             @foreach($specialPrayers as $sp)
                 <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
                     <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-base font-bold text-slate-850 dark:text-slate-100 flex items-center gap-2">
+                        <h4 class="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                             <span>✨</span> {{ $sp->name }}
                         </h4>
                         <span class="px-2.5 py-1 text-xs font-bold uppercase rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
@@ -117,13 +117,13 @@
 
                     @if($sp->hadith)
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/30 border border-slate-100 dark:border-slate-900">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-650 dark:text-emerald-400 block mb-1">Authentic Scriptural Basis</span>
-                            <p class="text-xs text-slate-650 dark:text-slate-450 italic leading-relaxed">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">Authentic Scriptural Basis</span>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 italic leading-relaxed">
                                 "{{ Str::limit($sp->hadith->translation, 170) }}"
                             </p>
-                            <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-200/50 dark:border-slate-850">
+                            <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-slate-200/50 dark:border-slate-800">
                                 <span class="text-[10px] text-slate-500 font-medium">Narrated by: {{ $sp->hadith->narrator }}</span>
-                                <a href="{{ route('hadiths.show', $sp->hadith->id) }}" class="text-[10px] font-bold text-emerald-650 dark:text-emerald-400 hover:underline">
+                                <a href="{{ route('hadiths.show', $sp->hadith->id) }}" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
                                     View Full Hadith
                                 </a>
                             </div>

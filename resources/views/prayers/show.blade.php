@@ -10,7 +10,7 @@
                 <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                     {{ $prayer->name }} Details
                 </h2>
-                <p class="text-xs text-slate-500 dark:text-slate-450 mt-0.5">
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     Explore its structural rakats and Shariah significance.
                 </p>
             </div>
@@ -27,7 +27,7 @@
                     <span class="text-xs text-slate-400 font-medium">Order of the Day: {{ $prayer->order_number }}</span>
                 </div>
 
-                <h4 class="text-sm font-bold text-slate-805 dark:text-slate-200 mb-4 uppercase tracking-wider">Rakat Breakdown</h4>
+                <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4 uppercase tracking-wider">Rakat Breakdown</h4>
                 
                 <div class="space-y-3">
                     <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 text-sm font-semibold">
@@ -48,8 +48,8 @@
                     @endif
                     @if($prayer->rakat_nafl > 0)
                         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm font-semibold">
-                            <span class="text-slate-700 dark:text-slate-350">Nafl (Voluntary)</span>
-                            <span class="px-2.5 py-0.5 rounded bg-slate-650 text-white text-xs">{{ $prayer->rakat_nafl }} Rakat</span>
+                            <span class="text-slate-700 dark:text-slate-300">Nafl (Voluntary)</span>
+                            <span class="px-2.5 py-0.5 rounded bg-slate-600 text-white text-xs">{{ $prayer->rakat_nafl }} Rakat</span>
                         </div>
                     @endif
                 </div>
@@ -66,10 +66,10 @@
         <!-- Main details -->
         <div class="lg:col-span-2 space-y-8">
             <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
-                <h4 class="text-base font-bold text-slate-850 dark:text-slate-105 mb-4 border-b pb-3 border-slate-100 dark:border-slate-850">
+                <h4 class="text-base font-bold text-slate-800 dark:text-slate-105 mb-4 border-b pb-3 border-slate-100 dark:border-slate-800">
                     Spiritual Importance & Timings
                 </h4>
-                <div class="space-y-4 text-sm leading-relaxed text-slate-650 dark:text-slate-350">
+                <div class="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     <div>
                         <strong class="text-slate-800 dark:text-slate-200 block mb-1">Time Range:</strong>
                         <p>{{ $prayer->time_window_description }}</p>
@@ -83,7 +83,7 @@
 
             <!-- Linked Hadiths -->
             <div>
-                <h4 class="text-base font-bold text-slate-850 dark:text-slate-150 mb-4 flex items-center gap-2">
+                <h4 class="text-base font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
                     📚 Scriptural References ({{ $prayer->hadiths->count() }})
                 </h4>
 

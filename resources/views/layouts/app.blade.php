@@ -9,11 +9,15 @@
 
         <!-- Dark/Light Theme Initialization Script to avoid FOUC -->
         <script>
-            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
+            (function() {
+                const theme = localStorage.getItem('color-theme') || 'system';
+                const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (isDark) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            })();
         </script>
 
         <!-- Google Fonts -->
@@ -55,7 +59,7 @@
             <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800/80">
-                    <div class="max-w-[90rem] mx-auto py-5 px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-[96%] mx-auto py-5 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
@@ -63,7 +67,7 @@
 
             <!-- Page Content -->
             <main class="flex-grow py-8">
-                <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-[96%] mx-auto px-4 sm:px-6 lg:px-8">
                     <!-- Session Status Alerts -->
                     @if (session('success'))
                         <div class="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-100 dark:border-emerald-900 flex items-center gap-2 shadow-sm">
@@ -83,8 +87,8 @@
             </main>
 
             <!-- Sticky Footer -->
-            <footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-450 mt-12">
-                <div class="max-w-[90rem] mx-auto px-4">
+            <footer class="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400 mt-12">
+                <div class="max-w-[96%] mx-auto px-4">
                     <p class="mb-1 font-semibold">Sunnah Life Guide & Deen Tracker</p>
                     <p>© {{ date('Y') }} — Practice and monitor daily prayers, eating habits, sunnahs, and halal earnings. Crafted beautifully.</p>
                 </div>
