@@ -14,6 +14,7 @@ use App\Http\Controllers\PrayerLogController;
 use App\Http\Controllers\PrayerTimeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QiblaController;
+use App\Http\Controllers\SuggestionController;
 use App\Http\Controllers\SunnahController;
 use App\Http\Controllers\SunnahLogController;
 use App\Http\Controllers\ZakatController;
@@ -39,6 +40,7 @@ Route::post('/prayer-logs', [PrayerLogController::class, 'store'])->name('prayer
 Route::get('/prayer-times', [PrayerTimeController::class, 'index'])->name('prayer-times.index');
 Route::get('/prayer-times/detect', [PrayerTimeController::class, 'detectLocation'])->name('prayer-times.detect');
 Route::get('/qibla', [QiblaController::class, 'index'])->name('qibla.index');
+Route::post('/suggestions', [SuggestionController::class, 'store'])->name('suggestions.store');
 
 // MODULE 2 - EATING HABITS (HALAL & TAYYIB)
 Route::get('/eating', [EatingController::class, 'index'])->name('eating.index');

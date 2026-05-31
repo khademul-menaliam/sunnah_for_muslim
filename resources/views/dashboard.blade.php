@@ -59,10 +59,24 @@
                             $pIdMap = ['Fajr' => 1, 'Dhuhr' => 2, 'Asr' => 3, 'Maghrib' => 4, 'Isha' => 5];
                             $pId = $pIdMap[$name] ?? 0;
                             $logStatus = $prayerLogs[$pId] ?? 'unlogged';
+
+                            $rakahMap = [
+                                'Fajr' => '2 Rakah Fard',
+                                'Dhuhr' => '4 Rakah Fard',
+                                'Asr' => '4 Rakah Fard',
+                                'Maghrib' => '3 Rakah Fard',
+                                'Isha' => '4 Rakah Fard',
+                            ];
+                            $rakah = $rakahMap[$name] ?? '';
                         @endphp
                         
                         <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-950/20">
-                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ $name }}</span>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ $name }}</span>
+                                @if($rakah)
+                                    <span class="text-[9px] font-semibold text-slate-400 dark:text-slate-500 mt-0.5">{{ $rakah }}</span>
+                                @endif
+                            </div>
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-bold font-mono text-slate-550 dark:text-slate-400 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-100 dark:border-slate-800/80 shadow-sm">{{ \Carbon\Carbon::parse($time)->format('h:i A') }}</span>
                                 
@@ -119,7 +133,129 @@
                     Loading daily wisdom...
                 </div>
             @endif
+
+            <!-- Quran Verse of the Day -->
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-150 flex items-center gap-2 border-l-4 border-emerald-600 pl-3 pt-2">
+                📖 Featured Quran Verse of the Day
+            </h3>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-center justify-between border-b border-slate-50 dark:border-slate-850 pb-3 mb-4">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-650 dark:text-emerald-450 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-100/40 dark:border-emerald-900/20">
+                        Surah {{ $quranVerse['surah'] }}
+                    </span>
+                    <span class="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500">
+                        Verse {{ $quranVerse['number'] }}
+                    </span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Arabic Text -->
+                    <p class="text-xl md:text-2xl font-bold text-right text-emerald-800 dark:text-emerald-300 leading-loose bg-emerald-50/20 dark:bg-emerald-950/10 p-5 rounded-2xl border border-emerald-100/20 dark:border-emerald-900/10 select-none tracking-wide" dir="rtl">
+                        {{ $quranVerse['arabic'] }}
+                    </p>
+
+                    <!-- Translation -->
+                    <div class="border-l-2 border-emerald-500/30 pl-4 py-1">
+                        <blockquote class="text-xs font-semibold text-slate-700 dark:text-slate-350 italic leading-relaxed">
+                            "{{ $quranVerse['translation'] }}"
+                        </blockquote>
+                        <span class="text-[9px] font-black text-slate-400 dark:text-slate-500 mt-2 block">
+                            — Quran, {{ $quranVerse['surah'] }} [{{ $quranVerse['number'] }}]
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Form Card -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded-3xl p-6 shadow-sm">
+                <div class="flex items-center justify-between border-b border-slate-50 dark:border-slate-850 pb-3.5 mb-5">
+                    <h3 class="text-sm font-bold text-slate-850 dark:text-slate-100 flex items-center gap-2">
+                        <span>💡</span> Suggest an Improvement
+                    </h3>
+                    <span class="text-[9px] font-extrabold text-slate-450 dark:text-slate-500 uppercase bg-slate-50 dark:bg-slate-950 px-2 py-0.5 rounded border border-slate-100 dark:border-slate-800">Spam Protected</span>
+                </div>
+
+                @if(session('success'))
+                    <div class="p-4 mb-4 text-xs font-semibold text-emerald-700 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 dark:text-emerald-400 border border-emerald-100/50 dark:border-emerald-900/30">
+                        <span class="font-black">✓ Success!</span> {{ session('success') }}
+                    </div>
+                @endif
+
+                @if($errors->has('suggestion_limit'))
+                    <div class="p-4 mb-4 text-xs font-semibold text-amber-700 rounded-xl bg-amber-50 dark:bg-amber-950/20 dark:text-amber-400 border border-amber-100/50 dark:border-amber-900/30">
+                        <span class="font-black">⚠️ Rate Limit!</span> {{ $errors->first('suggestion_limit') }}
+                    </div>
+                @elseif($errors->any())
+                    <div class="p-4 mb-4 text-xs font-semibold text-red-700 rounded-xl bg-red-50 dark:bg-red-950/20 dark:text-red-400 border border-red-100/50 dark:border-red-900/30">
+                        <span class="font-black">✖ Error!</span>
+                        <ul class="list-disc list-inside mt-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('suggestions.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    <div>
+                        <label for="email" class="block text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Your Email (Optional)</label>
+                        <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="Leave blank for Anonymous submission" class="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition duration-150">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Improvement Suggestion (Required)</label>
+                        <textarea name="message" id="message" rows="4" required placeholder="Describe how we can improve this app. Your thoughts on Hadiths, tracker features, or location calculations are highly valued!" class="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-850 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 transition duration-150">{{ old('message') }}</textarea>
+                    </div>
+
+                    <div>
+                        <label for="image" class="block text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1.5">Reference Image (Optional)</label>
+                        <div class="relative flex items-center justify-center w-full">
+                            <label for="image" class="flex flex-col items-center justify-center w-full h-24 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl cursor-pointer bg-slate-50/50 dark:bg-slate-950/20 hover:bg-slate-50 dark:hover:bg-slate-950/40 hover:border-emerald-500/30 transition-all duration-200">
+                                <div class="flex flex-col items-center justify-center pt-3 pb-3">
+                                    <span class="text-xl mb-1">🖼️</span>
+                                    <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400">Click to upload reference image</p>
+                                    <p class="text-[8px] text-slate-400 dark:text-slate-500 mt-0.5">PNG, JPG, JPEG, WEBP (Max 2MB)</p>
+                                </div>
+                                <input type="file" name="image" id="image" accept="image/*" class="hidden" onchange="updateImageLabel(this)">
+                            </label>
+                        </div>
+                        <div id="image-preview-container" class="hidden mt-2 flex items-center gap-2 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-100 dark:border-slate-850">
+                            <span class="text-xs">📎</span>
+                            <span id="image-name-label" class="text-[10px] font-semibold text-slate-650 dark:text-slate-350 truncate max-w-xs"></span>
+                            <button type="button" onclick="clearImageInput()" class="text-[10px] font-black text-red-500 hover:text-red-700 ml-auto bg-red-50 dark:bg-red-950/30 px-2 py-1 rounded">Remove</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-[9px] font-semibold text-slate-450 dark:text-slate-500">Max 10 submissions per hour.</span>
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition duration-150 flex items-center gap-1.5">
+                            Submit Suggestion
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
 
     </div>
+
+    <script>
+        function updateImageLabel(input) {
+            const container = document.getElementById('image-preview-container');
+            const label = document.getElementById('image-name-label');
+            if (input.files && input.files[0]) {
+                label.textContent = input.files[0].name;
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        function clearImageInput() {
+            const input = document.getElementById('image');
+            input.value = '';
+            updateImageLabel(input);
+        }
+    </script>
 </x-app-layout>
