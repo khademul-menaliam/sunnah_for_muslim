@@ -37,6 +37,7 @@ Route::get('/prayers/{prayer}', [PrayerController::class, 'show'])->name('prayer
 Route::get('/prayer-tracker', [PrayerController::class, 'tracker'])->name('prayers.tracker');
 Route::post('/prayer-logs', [PrayerLogController::class, 'store'])->name('prayer-logs.store');
 Route::get('/prayer-times', [PrayerTimeController::class, 'index'])->name('prayer-times.index');
+Route::get('/prayer-times/detect', [PrayerTimeController::class, 'detectLocation'])->name('prayer-times.detect');
 Route::get('/qibla', [QiblaController::class, 'index'])->name('qibla.index');
 
 // MODULE 2 - EATING HABITS (HALAL & TAYYIB)

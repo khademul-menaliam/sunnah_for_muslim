@@ -16,7 +16,7 @@
             <span class="text-[10px] font-black uppercase tracking-wider text-emerald-200">Next Obligatory Salah</span>
             <div class="text-2xl font-black mt-0.5 tracking-tight font-sans">{{ $nextPrayerName }}</div>
             <div class="text-xs font-bold font-mono bg-emerald-950/40 text-emerald-200 px-3 py-1 rounded-lg mt-2 inline-block">
-                at {{ $nextPrayerTime }}
+                at {{ \Carbon\Carbon::parse($nextPrayerTime)->format('h:i A') }}
             </div>
         </div>
     </div>
@@ -64,7 +64,7 @@
                         <div class="flex items-center justify-between p-3 rounded-xl border border-slate-100 dark:border-slate-850 bg-slate-50/50 dark:bg-slate-950/20">
                             <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ $name }}</span>
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold font-mono text-slate-550 dark:text-slate-400 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-100 dark:border-slate-800/80 shadow-sm">{{ $time }}</span>
+                                <span class="text-xs font-bold font-mono text-slate-550 dark:text-slate-400 bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-100 dark:border-slate-800/80 shadow-sm">{{ \Carbon\Carbon::parse($time)->format('h:i A') }}</span>
                                 
                                 <!-- Status Dot Indicator -->
                                 @if($logStatus === 'prayed' || $logStatus === 'congregation')

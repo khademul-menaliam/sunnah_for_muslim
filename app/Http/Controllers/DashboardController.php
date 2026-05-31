@@ -27,16 +27,19 @@ class DashboardController extends Controller
         $user = Auth::user();
         $date = date('Y-m-d');
 
+        // Load guest settings if user is not logged in
+        $guestSettings = session()->get('guest_prayer_settings', []);
+
         // 1. Get today's prayer times
-        $latitude = $user->latitude ?? 23.8103;
-        $longitude = $user->longitude ?? 90.4125;
-        $method = $user->prayer_calculation_method ?? 'Karachi';
-        $madhab = $user->madhab ?? 'Hanafi';
+        $latitude = $user->latitude ?? $guestSettings['latitude'] ?? 23.8103;
+        $longitude = $user->longitude ?? $guestSettings['longitude'] ?? 90.4125;
+        $method = $user->prayer_calculation_method ?? $guestSettings['method'] ?? 'Karachi';
+        $madhab = $user->madhab ?? $guestSettings['madhab'] ?? 'Hanafi';
 
         $cached = null;
         if ($user) {
             $cached = PrayerTimesCache::where('user_id', $user->id)
-                ->where('date', $date)
+                ->whereDate('date', $date)
                 ->first();
         }
 
@@ -59,21 +62,24 @@ class DashboardController extends Controller
             ];
 
             if ($user) {
-                PrayerTimesCache::updateOrCreate(
-                    [
-                        'user_id' => $user->id,
-                        'date' => $date,
-                    ],
-                    [
-                        'location' => ($user->city ?? 'Dhaka').', '.($user->country ?? 'Bangladesh'),
-                        'fajr_time' => $raw['fajr'],
-                        'dhuhr_time' => $raw['dhuhr'],
-                        'asr_time' => $raw['asr'],
-                        'maghrib_time' => $raw['maghrib'],
-                        'isha_time' => $raw['isha'],
-                        'calculation_method' => $method,
-                    ]
-                );
+                // Delete existing first to prevent unique constraint failures
+                PrayerTimesCache::where('user_id', $user->id)
+                    ->whereDate('date', $date)
+                    ->delete();
+
+                PrayerTimesCache::create([
+                    'user_id' => $user->id,
+                    'date' => $date,
+                    'location' => ($user->city ?? 'Dhaka').', '.($user->country ?? 'Bangladesh'),
+                    'fajr_time' => $raw['fajr'],
+                    'dhuhr_time' => $raw['dhuhr'],
+                    'asr_time' => $raw['asr'],
+                    'maghrib_time' => $raw['maghrib'],
+                    'isha_time' => $raw['isha'],
+                    'sunrise_time' => $raw['sunrise'] ?? '05:30',
+                    'sunset_time' => $raw['sunset'] ?? '18:40',
+                    'calculation_method' => $method,
+                ]);
             }
         }
 
