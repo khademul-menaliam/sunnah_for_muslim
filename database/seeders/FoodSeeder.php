@@ -120,9 +120,9 @@ class FoodSeeder extends Seeder
             [
                 'name' => 'Cigarettes and Hookah (Tobacco)',
                 'arabic_name' => 'التبغ',
-                'status' => 'makruh',
+                'status' => 'haram',
                 'category' => 'beverage',
-                'reason' => 'Considered highly offensive, bad-smelling, and harmful to the body. Many modern scholars classify smoking as haram due to its proven lethal health risks.',
+                'reason' => 'Considered highly offensive, bad-smelling, and harmful to the body. Modern scholars universally classify smoking as haram due to its proven lethal health risks.',
                 'quran_reference' => 'Surah Al-Baqarah 2:195 ("Do not throw yourselves into destruction")',
                 'hadith_id' => null,
             ],

@@ -25,10 +25,34 @@
 
     <!-- Date selector -->
     <div class="mb-8 flex justify-center">
-        <form action="{{ route('prayers.tracker') }}" method="GET" class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-3 rounded-2xl shadow-sm flex items-center gap-3">
-            <span class="text-sm font-semibold text-slate-600 dark:text-slate-400 pl-2">Select Date:</span>
-            <input type="date" name="date" value="{{ $date }}" onchange="this.form.submit()" class="px-3.5 py-1.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl text-sm focus:ring-emerald-500 focus:border-emerald-500 font-semibold">
-        </form>
+        <div class="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-2.5 rounded-2xl shadow-sm flex items-center gap-2">
+            @php
+                $prevDate = date('Y-m-d', strtotime($date . ' -1 day'));
+                $nextDate = date('Y-m-d', strtotime($date . ' +1 day'));
+                $isToday = $date === date('Y-m-d');
+            @endphp
+            <a href="{{ route('prayers.tracker', ['date' => $prevDate]) }}" class="p-2 rounded-xl text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            </a>
+            
+            <form action="{{ route('prayers.tracker') }}" method="GET" class="flex items-center gap-3 px-2 border-x border-slate-100 dark:border-slate-800 relative">
+                <!-- Custom visible calendar icon -->
+                <svg class="absolute right-3 w-4 h-4 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                
+                <!-- Date input with native icon hidden but still clickable -->
+                <input type="date" name="date" value="{{ $date }}" onchange="this.form.submit()" class="pl-3 pr-8 py-1.5 border-0 bg-transparent text-slate-800 dark:text-slate-100 text-sm font-bold focus:ring-0 cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer relative z-10 [color-scheme:light] dark:[color-scheme:dark]">
+            </form>
+            
+            <a href="{{ route('prayers.tracker', ['date' => $nextDate]) }}" class="p-2 rounded-xl text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+            
+            @if(!$isToday)
+            <a href="{{ route('prayers.tracker') }}" class="ml-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                Today
+            </a>
+            @endif
+        </div>
     </div>
 
     <!-- Prayers list for selected day -->

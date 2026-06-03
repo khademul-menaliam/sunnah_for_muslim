@@ -52,11 +52,11 @@
             <!-- Category Filters -->
             <div class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-100 dark:border-slate-800 mb-4">
                 @php $cats = ['sleep' => '🛌 Sleep', 'hygiene' => '🧼 Hygiene', 'eating' => '🍏 Eating', 'social' => '🤝 Social', 'worship' => '🕌 Worship', 'travel' => '🚗 Travel', 'general' => '✨ General']; @endphp
-                <a href="{{ route('sunnahs.index', array_merge(request()->query(), ['category' => ''])) }}" class="px-2.5 py-1 text-xs font-bold rounded-lg transition {{ !request('category') ? 'bg-slate-100 dark:bg-slate-800 text-slate-800' : 'text-slate-400 hover:bg-slate-50' }}">
+                <a href="{{ route('sunnahs.index', array_merge(request()->query(), ['category' => ''])) }}" class="px-2.5 py-1 text-xs font-bold rounded-lg transition {{ !request('category') ? 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200' : 'text-slate-400 hover:bg-slate-50' }}">
                     All Categories
                 </a>
                 @foreach($cats as $k => $label)
-                    <a href="{{ route('sunnahs.index', array_merge(request()->query(), ['category' => $k])) }}" class="px-2.5 py-1 text-xs font-bold rounded-lg transition {{ request('category') === $k ? 'bg-slate-100 dark:bg-slate-800 text-slate-800' : 'text-slate-400 hover:bg-slate-50' }}">
+                    <a href="{{ route('sunnahs.index', array_merge(request()->query(), ['category' => $k])) }}" class="px-2.5 py-1 text-xs font-bold rounded-lg transition {{ request('category') === $k ? 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200' : 'text-slate-400 hover:bg-slate-50' }}">
                         {{ $label }}
                     </a>
                 @endforeach

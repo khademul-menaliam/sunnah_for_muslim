@@ -136,6 +136,12 @@
                             </x-slot>
 
                             <x-slot name="content">
+                                @if(Auth::user()->is_admin)
+                                    <x-dropdown-link :href="route('admin.dashboard')" class="font-bold text-emerald-600 dark:text-emerald-400 border-b border-slate-100 dark:border-slate-800 mb-1 pb-2">
+                                        🛡️ {{ __('Admin Dashboard') }}
+                                    </x-dropdown-link>
+                                @endif
+
                                 <x-dropdown-link :href="route('profile.edit')" class="font-medium">
                                     {{ __('Profile & Settings') }}
                                 </x-dropdown-link>
@@ -236,6 +242,12 @@
                 </div>
 
                 <div class="mt-3 space-y-1">
+                    @if(Auth::user()->is_admin)
+                        <x-responsive-nav-link :href="route('admin.dashboard')" class="text-emerald-600 dark:text-emerald-400 font-bold border-b border-slate-100 dark:border-slate-800 pb-2">
+                            🛡️ {{ __('Admin Dashboard') }}
+                        </x-responsive-nav-link>
+                    @endif
+
                     <x-responsive-nav-link :href="route('profile.edit')">
                         {{ __('Profile & Settings') }}
                     </x-responsive-nav-link>

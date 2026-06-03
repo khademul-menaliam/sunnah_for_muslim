@@ -23,7 +23,7 @@
     <!-- Module filters -->
     <div class="mb-8 flex flex-wrap gap-2">
         <a href="{{ route('hadiths.index') }}" class="px-4 py-2 text-sm font-semibold rounded-xl transition {{ !request('module') ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 hover:bg-slate-50 border border-slate-100 dark:border-slate-800' }}">
-            All Hadiths
+            All
         </a>
         <a href="{{ route('hadiths.index', ['module' => 'prayer']) }}" class="px-4 py-2 text-sm font-semibold rounded-xl transition {{ request('module') === 'prayer' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 text-slate-600 hover:bg-slate-50 border border-slate-100 dark:border-slate-800' }}">
             🕌 Daily Prayers

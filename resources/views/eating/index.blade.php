@@ -120,7 +120,7 @@
 
         <!-- Blessed Quranic Foods Slider/Showcase -->
         <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
-            <h3 class="text-base font-bold text-slate-800 dark:text-slate-105 mb-6 border-b border-slate-50 dark:border-slate-800 pb-3">
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 mb-6 border-b border-slate-50 dark:border-slate-800 pb-3">
                 ⭐ Blessed Quranic Superfoods
             </h3>
             

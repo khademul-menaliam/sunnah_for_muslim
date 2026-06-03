@@ -36,7 +36,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard
 Route::get('/prayers', [PrayerController::class, 'index'])->name('prayers.index');
 Route::get('/prayers/{prayer}', [PrayerController::class, 'show'])->name('prayers.show');
 Route::get('/prayer-tracker', [PrayerController::class, 'tracker'])->name('prayers.tracker');
-Route::post('/prayer-logs', [PrayerLogController::class, 'store'])->name('prayer-logs.store');
+Route::post('/prayer-logs', [PrayerLogController::class, 'store'])->name('prayer-logs.store')->middleware('auth');
 Route::get('/prayer-times', [PrayerTimeController::class, 'index'])->name('prayer-times.index');
 Route::get('/prayer-times/detect', [PrayerTimeController::class, 'detectLocation'])->name('prayer-times.detect');
 Route::get('/qibla', [QiblaController::class, 'index'])->name('qibla.index');
@@ -50,7 +50,7 @@ Route::get('/eating/duas', [DuaController::class, 'eating'])->name('eating.duas'
 
 // MODULE 3 - SUNNAH PRACTICES
 Route::get('/sunnahs', [SunnahController::class, 'index'])->name('sunnahs.index');
-Route::post('/sunnah-logs', [SunnahLogController::class, 'store'])->name('sunnah-logs.store');
+Route::post('/sunnah-logs', [SunnahLogController::class, 'store'])->name('sunnah-logs.store')->middleware('auth');
 Route::get('/adhkar', [AdhkarController::class, 'index'])->name('adhkar.index');
 
 // MODULE 4 - JOB & INCOME
@@ -66,7 +66,16 @@ Route::get('/hadiths/{hadith}', [HadithController::class, 'show'])->name('hadith
 // ==========================================
 // 🔒 ADMIN BACKEND ROUTES (AUTH REQUIRED)
 // ==========================================
-Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'verified', \App\Http\Middleware\IsAdmin::class])->prefix('admin')->group(function () {
+    // Main Admin Dashboard
+    Route::get('/', [\App\Http\Controllers\AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Admin Users Management
+    Route::get('/users', [\App\Http\Controllers\AdminUserController::class, 'index'])->name('admin.users.index');
+    Route::get('/users/{user}/edit', [\App\Http\Controllers\AdminUserController::class, 'edit'])->name('admin.users.edit');
+    Route::put('/users/{user}', [\App\Http\Controllers\AdminUserController::class, 'update'])->name('admin.users.update');
+    Route::delete('/users/{user}', [\App\Http\Controllers\AdminUserController::class, 'destroy'])->name('admin.users.destroy');
+
     // Admin Hadith database management
     Route::get('/hadiths/create', [HadithController::class, 'create'])->name('admin.hadiths.create');
     Route::post('/hadiths', [HadithController::class, 'store'])->name('admin.hadiths.store');
